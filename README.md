@@ -8,7 +8,7 @@
 | Input | Output                                       |
 |-------|----------------------------------------------|
 | 1     | 101.25&nbsp;&nbsp;201.50&nbsp;&nbsp;301.75&nbsp;&nbsp;402.00&nbsp;&nbsp;502.75 |
-# Date : 
+# Date : 25-11-2026
 # Aim:
 To develop a C program using the static storage class in a function with a parameter and without a return value to display the required output.
 # Algorithm:
@@ -33,7 +33,32 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+
+#include <stdio.h>
+
+void display(int n)
+{
+    static int count = 0;
+    count++;
+
+    printf("%d\n", count);
+}
+
+int main()
+{
+    display(10);
+    display(20);
+    display(30);
+    display(40);
+
+    return 0;
+}
+
 # Output:
+1
+2
+3
+4
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -42,7 +67,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:27
   Implement a C program to perform arithmetic operations (addition, subtraction, multiplication, division) on two integers using function pointers. The user should input two numbers and select the desired operation from a menu.
-# Date : 
+# Date : 25-11-2026
 # Aim:
   To implement a C program that uses function pointers to perform arithmetic operations (add, subtract, multiply, divide) on two integers based on user choice.
 # Algorithm:
@@ -79,7 +104,73 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+
+#include <stdio.h>
+
+int add(int a, int b)
+{
+    return a + b;
+}
+
+int subtract(int a, int b)
+{
+    return a - b;
+}
+
+int multiply(int a, int b)
+{
+    return a * b;
+}
+
+int divide(int a, int b)
+{
+    return a / b;
+}
+
+int main()
+{
+    int a, b, choice;
+    int (*fp)(int, int);
+
+    scanf("%d%d", &a, &b);
+    scanf("%d", &choice);
+
+    switch(choice)
+    {
+        case 1: fp = add;
+                break;
+
+        case 2: fp = subtract;
+                break;
+
+        case 3: fp = multiply;
+                break;
+
+        case 4: fp = divide;
+                break;
+
+        default:
+                printf("Invalid choice");
+                return 0;
+    }
+
+    if(choice == 4 && b == 0)
+    {
+        printf("Division by zero is not possible");
+    }
+    else
+    {
+        printf("%d", fp(a, b));
+    }
+
+    return 0;
+}
+
 # Output:
+20
+10
+1
+30
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -87,7 +178,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:28
   Develop a C program to store details of n employees (employee number, name, and salary) using structures, and display the employee(s) with the highest salary.
-# Date : 
+# Date : 25-11-2026
 # Aim:
   To develop and implement a C program that uses a structure to store employee details (employee number, name, and salary) and determine the employee(s) with the highest salary.
 # Algorithm:
@@ -123,7 +214,64 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+struct employee
+{
+    int eno;
+    char name[50];
+    float salary;
+};
+
+int main()
+{
+    struct employee e[100];
+    int n, i;
+    float max = 0;
+
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &e[i].eno);
+        scanf("%s", e[i].name);
+        scanf("%f", &e[i].salary);
+
+        if(e[i].salary > max)
+        {
+            max = e[i].salary;
+        }
+    }
+
+    printf("Employee(s) with highest salary:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        if(e[i].salary == max)
+        {
+            printf("%d %s %.2f\n",
+                   e[i].eno, e[i].name, e[i].salary);
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+3
+101
+Arun
+25000
+102
+Kumar
+35000
+103
+Ravi
+30000
+
+Employee(s) with highest salary:
+102 Kumar 35000.00
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -132,7 +280,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:29
   Create the C program to calculate the present age of a person by passing structure as a reference.
-# Date : 
+# Date : 25-11-2026
 # Aim:
   To create a C program that uses a structure to store the current date and birth date, and to calculate the person’s present age in years, months, and days by passing the structure as a reference.
 # Algorithm:
@@ -166,7 +314,53 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+
+#include <stdio.h>
+
+struct Date
+{
+    int day, month, year;
+};
+
+void calculateAge(struct Date *current, struct Date *birth)
+{
+    int d, m, y;
+
+    d = current->day - birth->day;
+    m = current->month - birth->month;
+    y = current->year - birth->year;
+
+    if(d < 0)
+    {
+        d += 30;
+        m--;
+    }
+
+    if(m < 0)
+    {
+        m += 12;
+        y--;
+    }
+
+    printf("Age: %d years %d months %d days", y, m, d);
+}
+
+int main()
+{
+    struct Date current, birth;
+
+    scanf("%d%d%d", &current.day, &current.month, &current.year);
+    scanf("%d%d%d", &birth.day, &birth.month, &birth.year);
+
+    calculateAge(&current, &birth);
+
+    return 0;
+}
+
 # Output:
+12 12 2026
+25 5 2006
+Age: 20 years 6 months 17 days
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -175,7 +369,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:30
   Build a C program to demonstrate the use of a pointer to a union. Store an integer value in a union, access it using a union pointer, and display it as both an integer and a character.
-# Date : 
+# Date :25-11-2026
 # Aim:
   To build a program in C that uses a pointer to a union to store an integer value and display it in both integer and character format.
 # Algorithm:
@@ -202,7 +396,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+union Data
+{
+    int num;
+};
+
+int main()
+{
+    union Data d;
+    union Data *ptr;
+
+    ptr = &d;
+
+    scanf("%d", &ptr->num);
+
+    printf("Integer value: %d\n", ptr->num);
+    printf("Character value: %c\n", (char)ptr->num);
+
+    return 0;
+}
+
 # Output:
+65
+Integer value: 65
+Character value: A
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
